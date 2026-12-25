@@ -13,15 +13,18 @@ export const STUFEN = [
 // mass, radius, burns, weight in arms
 export const DINGE = {
     klebeband: { m: 0.3, r: 0.3 }, modul: { m: 1.2, r: 0.5 }, loescher: { m: 1.3, r: 0.42 }, tasse: { m: 0.3, r: 0.26 }, papier: { m: 0.1, r: 0.34, brennt: 1 },
-    heizer: { m: 1.4, r: 0.45 }, waffel: { m: 0.8, r: 0.35 }, stempel: { m: 0.7, r: 0.36 }, drucker: { m: 3, r: 0.8 }, paket: { m: 6, r: 1 }, fund: { m: 0.5, r: 0.36 }, log: { m: 0.2, r: 0.32, brennt: 1 }, headset: { m: 0.3, r: 0.3 }, notebook: { m: 0.7, r: 0.38 }, schluessel: { m: 0.3, r: 0.32 }, dongle: { m: 0.2, r: 0.26 }, tastatur: { m: 0.4, r: 0.34 }
+    heizer: { m: 1.4, r: 0.45 }, waffel: { m: 0.8, r: 0.35 }, stempel: { m: 0.7, r: 0.36 }, drucker: { m: 3, r: 0.8 }, paket: { m: 6, r: 1 }, fund: { m: 0.5, r: 0.36 }, log: { m: 0.2, r: 0.32, brennt: 1 }, headset: { m: 0.3, r: 0.3 }, notebook: { m: 0.7, r: 0.38 }, schluessel: { m: 0.3, r: 0.32 }, dongle: { m: 0.2, r: 0.26 }, tastatur: { m: 0.4, r: 0.34 },
+    monitor: { m: 0.9, r: 0.42 }, tasten: { m: 0.4, r: 0.34 }, rechner: { m: 1.3, r: 0.4 }, batterie: { m: 0.2, r: 0.26 }, toner: { m: 0.4, r: 0.32 }, altm: { m: 0.9, r: 0.42 }, altr: { m: 1.3, r: 0.4 }, handy: { m: 0.2, r: 0.26 }, bohnen: { m: 0.6, r: 0.34 }
 };
 // what a problem costs per second (noise that reaches the bed), what solving it is worth
 export const ARTEN = {
     stecker: { laerm: 0.3, punkte: 60 }, netz: { laerm: 0.3, punkte: 60 }, haenger: { laerm: 0.4, punkte: 70 }, telefon: { laerm: 1.25, punkte: 50 }, leck: { laerm: 0.35, punkte: 90 },
     hitze: { laerm: 0.55, punkte: 110 }, feuer: { laerm: 1.5, punkte: 140 }, stau: { laerm: 0.7, punkte: 80 }, wild: { laerm: 1.5, punkte: 200 }, sicherung: { laerm: 0.6, punkte: 90 },
     ueberlast: { laerm: 0.1, punkte: 80 }, marder: { laerm: 0.3, punkte: 90 }, siegel: { laerm: 0.6, punkte: 100 }, namen: { laerm: 0.6, punkte: 120 }, aufzug: { laerm: 0.7, punkte: 130 },
-    stelze: { laerm: 0.8, punkte: 200 }, berater: { laerm: 0.5, punkte: 150 }, antwort: { laerm: 0.55, punkte: 90 }, platte: { laerm: 0.5, punkte: 130 }, still: { laerm: 0.18, punkte: 220 }, geister: { laerm: 0.5, punkte: 160 }, dongle: { laerm: 0.55, punkte: 170 }, uplink: { laerm: 0.8, punkte: 170 }, umzug: { laerm: 0.4, punkte: 350 }, paket: { laerm: 0.5, punkte: 300 }, strom: { laerm: 0.7, punkte: 120 }, wunsch: { laerm: 0, punkte: 70 }, wasser: { laerm: 0.15, punkte: 60 }
+    stelze: { laerm: 0.8, punkte: 200 }, berater: { laerm: 0.5, punkte: 150 }, antwort: { laerm: 0.55, punkte: 90 }, platte: { laerm: 0.5, punkte: 130 }, still: { laerm: 0.18, punkte: 220 }, geister: { laerm: 0.5, punkte: 160 }, dongle: { laerm: 0.55, punkte: 170 }, uplink: { laerm: 0.8, punkte: 170 }, umzug: { laerm: 0.4, punkte: 350 }, paket: { laerm: 0.5, punkte: 300 }, strom: { laerm: 0.7, punkte: 120 }, wunsch: { laerm: 0, punkte: 70 }, wasser: { laerm: 0.15, punkte: 60 },
+    tausch: { laerm: 0.4, punkte: 130 }, handy: { laerm: 0.22, punkte: 140 }, signal: { laerm: 0.3, punkte: 80 }, bohnen: { laerm: 0.35, punkte: 120 }
 };
+export const TAUSCH = { monitor: 'altm', tasten: null, rechner: 'altr', toner: null };      // spare part -> what falls out in exchange
 
 function rnd(S) { S.rz = (S.rz + 0x6D2B79F5) | 0; let t = Math.imul(S.rz ^ S.rz >>> 15, 1 | S.rz); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }
 function klemm(x, a, b) { return x < a ? a : x > b ? b : x; }
@@ -42,7 +45,7 @@ export function neueNacht(opt) {
         dinge: [], lecks: [], wesen: [], arme: [], probleme: [], akte: [],
         siegel: H.SIEGEL.map(() => true), pult: [0, 1, 2, 3], stelzen: H.STELZEN.map(() => ({ ok: true, band: 0 })),
         kuehl: 1, netz: true, rechner: 1, aufzug: { y: 0, klemmt: 0, gast: -1, warte: 0 }, blitz: 0, blitzW: 0, neigung: 0, neigV: 0,
-        unruhe: 0, maxUnruhe: 0, streichel: 8, schnurrt: 0, tueren: [], tuerT: 3, geliefert: 0, rosa: 0, ziel: 0, stand: [0, 0, 0, 0, 0, 0], antwort: 0, postOk: true, geister: -1, dongleOk: true, dongleT: 0, uplink: 0, zuckT: 0, umzug: 0, disco: 0, stille: 0, ruheBonus: 0,
+        unruhe: 0, maxUnruhe: 0, streichel: 8, schnurrt: 0, tueren: [], tuerT: 3, geliefert: 0, rosa: 0, ziel: 0, stand: [0, 0, 0, 0, 0, 0], antwort: 0, postOk: true, geister: -1, dongleOk: true, dongleT: 0, uplink: 0, zuckT: 0, signal: 0, leer: 0, umzug: 0, disco: 0, stille: 0, ruheBonus: 0,
         punkte: 0, kombo: 0, komboT: 0, geloest: 0, verfSumme: 0, verfZeit: 0, verlauf: [], gefunden: [], ende: null,
         zahl: { geworfen: 0, gehalten: 0, getragen: 0, gestreichelt: 0, schreck: 0, kaffee: 0, neustart: 0, klebeband: 0, getaucht: 0, gewischt: 0, feuer: 0, hoerer: 0, meer: 0, drucker: 0 }, schuld: {}
     });
@@ -109,6 +112,8 @@ function istOffen(S, p) {
         case 'uplink': return S.uplink > 0;
         case 'umzug': return !!d && !d.fertig;
         case 'strom': return !S.haupt;
+        case 'tausch': return !!g.kaputt; case 'signal': return S.signal > 0; case 'bohnen': return S.leer > 0;
+        case 'handy': return S.dinge.some(q => q.id === p.ref && q.wo !== 'meer');
         case 'wunsch': { const w = S.wesen.find(q => q.typ === p.ref); return !!w && !!w.wunsch; }
     }
     return false;
@@ -136,7 +141,7 @@ function pflegeProbleme(S, dt) {
         else if (p.typ === 'berater') { const w = S.wesen.find(q => q.typ === 'berater'); p.x = w.x; p.y = w.y + 1.2; }
         else if (p.typ === 'aufzug') { p.x = 0; p.y = S.aufzug.y + 1.4; }
         else if (p.typ === 'wunsch') { const w = S.wesen.find(q => q.typ === p.ref); p.x = w.x; p.y = w.y + 2; }
-        else if (p.typ === 'hitze' || p.typ === 'wild' || p.typ === 'ueberlast' || p.typ === 'paket' || p.typ === 'umzug') { const d = S.dinge.find(q => q.id === p.ref); p.x = d.x; p.y = d.y; }
+        else if (p.typ === 'handy' || p.typ === 'hitze' || p.typ === 'wild' || p.typ === 'ueberlast' || p.typ === 'paket' || p.typ === 'umzug') { const d = S.dinge.find(q => q.id === p.ref); p.x = d.x; p.y = d.y; }
         p.r = H.raumBei(p.x, p.y);
         let l = ARTEN[p.typ].laerm * (0.55 + Math.min(1.1, (S.t - p.seit) / 28)); if (p.typ === 'feuer') { l *= 0.6 + S.raeume[p.ref].feuer; }
         p.gehalten = gedaempft(S, p); if (p.gehalten) { l *= 0.12; }
@@ -144,7 +149,7 @@ function pflegeProbleme(S, dt) {
         laerm += l; if (l > wert) { wert = l; schlimm = p; }
     }
     S.stand.forEach(s => { if (s > 6) { laerm += 0.16; } });
-    const mild = S.modus === 'kampagne' ? [0.6, 0.64, 0.6, 0.58, 0.62, 0.54, 0.6][S.nacht] : 0.68;
+    const mild = S.modus === 'kampagne' ? [0.6, 0.64, 0.6, 0.52, 0.6, 0.54, 0.6][S.nacht] : 0.68;
     let d = Math.pow(laerm, 0.72) * 0.66 * mild * STUFEN[S.stufe].unruhe - 0.8 - S.schnurrt * 1.1;
     if (S.modus === 'endlos') { d += 0.0011 * S.t; }
     if (d < 0 && S.unruhe < 12) { d *= 0.6; }
@@ -162,7 +167,7 @@ function beende(S, art) { if (S.ende) { return; } S.ende = { art, t: S.t, grund:
 
 // ---------------------------------------------------------------- events of the plan
 const mitN = H.GERAETE.map((g, i) => g.n ? i : -1).filter(i => i >= 0), pcs = H.GERAETE.map((g, i) => g.typ === 'pc' ? i : -1).filter(i => i >= 0);
-const mitP = H.GERAETE.map((g, i) => g.p ? i : -1).filter(i => i >= 0), mitS = H.GERAETE.map((g, i) => g.schalter && g.typ !== 'klima' ? i : -1).filter(i => i >= 0);
+const mitP = H.GERAETE.map((g, i) => g.p ? i : -1).filter(i => i >= 0), mitS = H.GERAETE.map((g, i) => g.schalter && g.typ !== 'klima' && g.typ !== 'beamer' ? i : -1).filter(i => i >= 0);
 const telefone = H.GERAETE.map((g, i) => g.typ === 'telefon' ? i : -1).filter(i => i >= 0);
 function nimm(liste, w, ok) { const n = liste.length, s = Math.floor(w * n) % n; for (let k = 0; k < n; k++) { const e = liste[(s + k) % n]; if (ok(e)) { return e; } } return null; }
 function ort(g) { const G = H.GERAETE[g]; return { x: H.rx(G.r) + G.dx, y: H.ry(G.r) + G.dy }; }
@@ -217,7 +222,11 @@ export function ereignis(S, e) {
         case 'katzenmusik': sag(S, 'miau', {}); break;
         case 'marder': neuerMarder(S, w); break;
         case 'marderfamilie': for (let k = 0; k < 5; k++) { neuerMarder(S, (w + k * 0.27) % 1); } sag(S, 'gross', { was: 'marderfamilie' }); break;
-        case 'kaffee': case 'headset': case 'notebook': case 'schluessel': wuensche(S, e.typ, w); break;
+        case 'monitor': case 'tasten': case 'rechner': case 'toner': g = nimm(e.typ === 'toner' ? [H.GI.drucker] : pcs, w, i => S.geraete[i].laeuft && !S.geraete[i].kaputt && S.geister !== i); if (g !== null) { S.geraete[g].kaputt = e.typ; const o = ort(g); problem(S, 'tausch', g, o.x, o.y, e.typ === 'toner' ? 'drucker' : wer(H.GERAETE[g].r) || u); sag(S, 'kaputt', { x: o.x, y: o.y, typ: e.typ }); } break;
+        case 'handy': { const l = S.wesen.filter(q => H.ARBEIT[q.typ] && q.z === 'arbeit'); if (l.length && !S.dinge.some(q => q.typ === 'handy' && q.wo !== 'meer')) { const p = l[Math.floor(w * l.length) % l.length], d = neuDing(S, 'handy', p.x + (H.rx(H.ARBEIT[p.typ].r) + 0.2 > p.x ? 0.75 : -0.75), p.y + 1.24, { ruht: 1, schuett: 0, besitzer: p.typ }); problem(S, 'handy', d.id, d.x, d.y, p.typ); sag(S, 'kaputt', { x: d.x, y: d.y, typ: 'handy' }); } break; }
+        case 'signal': if (S.signal <= 0 && S.geraete[H.GI.beamer].laeuft) { S.signal = 3; const o = ort(H.GI.beamer); problem(S, 'signal', 0, o.x, o.y, u); } break;
+        case 'bohnen': if (S.leer <= 0 && S.geraete[H.GI.kaffee].laeuft) { S.leer = 1; const o = ort(H.GI.kaffee); problem(S, 'bohnen', 0, o.x, o.y, 'kaffee'); sag(S, 'leer', o); } break;
+        case 'kaffee': case 'headset': case 'notebook': case 'schluessel': case 'batterie': wuensche(S, e.typ, w); break;
         case 'wunsch': wuensche(S, ['kaffee', 'headset', 'notebook', 'schluessel'][Math.floor(w * 97) % 4], w); break;
         case 'montag': wuensche(S, 'schluessel', 0.1); wuensche(S, 'schluessel', 0.4); wuensche(S, 'headset', 0.6); wuensche(S, 'notebook', 0.9); telefone.forEach(k => klingle(S, k, u)); sag(S, 'gross', { was: 'montag' }); break;
         case 'klingelsturm': telefone.forEach(k => klingle(S, k, u)); verdrehe(S, w, u); S.sturmT = 16; sag(S, 'gross', { was: 'klingelsturm' }); break;
@@ -334,7 +343,7 @@ function geraete(S, dt) {
         if (g.boot > 0) { g.boot -= dt; if (g.boot <= 0) { sag(S, 'hochgefahren', { g: i }); } }
         if (g.stumm > 0) { g.stumm -= dt; }
         g.laeuft = !g.weg && !g.haengt && g.aus <= 0 && g.boot <= 0 && !g.stau && (G.p ? st : G.r === 12 ? S.raeume[12].strom : true);
-        if (G.id === 'drucker' && S.antwort) { g.laeuft = false; } if (G.id === 'pulver' && !S.dongleOk && S.dongleT <= 0) { g.laeuft = false; } if (G.id === 'post' && !S.postOk) { g.laeuft = false; }
+        if (g.kaputt || (G.id === 'kaffee' && S.leer > 0)) { g.laeuft = false; } if (G.id === 'drucker' && S.antwort) { g.laeuft = false; } if (G.id === 'pulver' && !S.dongleOk && S.dongleT <= 0) { g.laeuft = false; } if (G.id === 'post' && !S.postOk) { g.laeuft = false; }
         if (g.stau > 0) { g.stauT = (g.stauT || 0) + dt; }
         if (g.klingelt > 0) { g.klingelt -= dt; if (g.klingelt <= 0) { const p = finde(S, 'telefon', i); S.geraete[i].stumm = 6; unruhe(S, 2, 'telefon'); if (p) { p.tat = 0; } sag(S, 'aufgelegt', { g: i }); } }
     });
@@ -464,7 +473,12 @@ function benutze(S, d, x, y, loslassen) {
         if (b >= 0 && !d.brennt) { steckEin(S, d, b); return true; }
     }
     if (d.typ === 'dongle' && abst(H.rx(1) + H.DONGLE.dx, H.ry(1) + H.DONGLE.dy, x, y) < (loslassen ? 1.9 : 0.8) && d.weit) { S.dongleOk = true; const p = finde(S, 'dongle', 0); if (p) { p.tat = 1; } sag(S, 'eingesteckt', { x: H.rx(1) + H.DONGLE.dx, y: H.ry(1) + H.DONGLE.dy }); weg(S, d); return true; }
-    if (d.typ === 'headset' || d.typ === 'notebook' || d.typ === 'schluessel') {
+    if (TAUSCH[d.typ] !== undefined) {
+        const i = S.geraete.findIndex((q, k) => { if (q.kaputt !== d.typ) { return false; } const o = ort(k); return nah(x, y, o.x, o.y, -1.6) < (loslassen ? 2.0 : 0.95); });
+        if (i >= 0) { const q = S.geraete[i], o = ort(i), p = finde(S, 'tausch', i), alt = TAUSCH[d.typ]; q.kaputt = null; q.boot = 1.1; if (p) { p.tat = 1; } S.zahl.getauscht = (S.zahl.getauscht || 0) + 1; sag(S, 'getauscht', { x: o.x, y: o.y, typ: d.typ }); weg(S, d); if (alt) { const l = S.dinge.filter(z => (z.typ === 'altm' || z.typ === 'altr') && z.wo === 'lose'); if (l.length > 3) { weg(S, l[0]); } neuDing(S, alt, o.x, o.y + 0.2, { vx: (rnd(S) - 0.5) * 6, vy: 5 }); } return true; }
+    }
+    if (d.typ === 'bohnen' && loslassen && S.leer > 0) { const o = ort(H.GI.kaffee); if (nah(x, y, o.x, o.y + 0.5, -1.7) < 1.9) { aufgefuellt(S, d); return true; } }
+    if (d.typ === 'headset' || d.typ === 'notebook' || d.typ === 'schluessel' || d.typ === 'batterie') {
         const w = S.wesen.find(q => q.wunsch === d.typ && q.z !== 'getragen' && anMensch(q, x, y) < (loslassen ? 1.6 : 0.8));
         if (w) { const p = finde(S, 'wunsch', w.typ); if (p) { p.tat = 1; } w.wunsch = null; w.aerger = 0; w.wach = 30; S.zahl.geliefert = (S.zahl.geliefert || 0) + 1; sag(S, 'bekommen', { x: w.x, y: w.y + 1.6, wer: w.typ, ding: d.typ }); weg(S, d); return true; }
     }
@@ -477,6 +491,7 @@ function benutze(S, d, x, y, loslassen) {
     if (d.typ === 'drucker' && loslassen && d.wild <= 0) { const g = H.GI.drucker, o = ort(g); if (abst(o.x, o.y - 0.3, x, y) < 1.4 && S.geraete[g].weg) { S.geraete[g].weg = 0; S.geraete[g].boot = 1; S.geraete[g].band = d.band; sag(S, 'eingesteckt', { x: o.x, y: o.y }); weg(S, d); return true; } }
     return false;
 }
+function aufgefuellt(S, d) { S.leer = 0; const p = finde(S, 'bohnen', 0), o = ort(H.GI.kaffee); if (p) { p.tat = 1; } sag(S, 'gefuellt', { x: o.x, y: o.y + 0.7 }); weg(S, d); }
 function weg(S, d) { const i = S.dinge.indexOf(d); if (i >= 0) { S.dinge.splice(i, 1); } S.arme.forEach(a => { if (a.art === 'ding' && a.ref === d.id) { fertig(S, a); } }); }
 
 // ---------------------------------------------------------------- people and animals
@@ -660,6 +675,8 @@ export function ziele(S, was, ref) {
     else if (was === 'stempel') { S.siegel.forEach((q, i) => { if (!q) { P(H.rx(H.SIEGEL[i].r) + H.SIEGEL[i].dx, H.ry(H.SIEGEL[i].r) + H.SIEGEL[i].dy, -2.34); } }); }
     else if (was === 'dongle' && H.DONGLE) { P(H.rx(1) + H.DONGLE.dx, H.ry(1) + H.DONGLE.dy, -1.2); }
     else if (was === 'loescher') { S.probleme.forEach(q => { if (q.typ === 'feuer') { P(q.x, q.y + 0.4, -0.6); } }); }
+    else if (TAUSCH[was] !== undefined) { S.geraete.forEach((q, i) => { if (q.kaputt === was) { const o = ort(i); P(o.x, o.y, -1.6); } }); }
+    else if (was === 'bohnen') { if (S.leer > 0) { const o = ort(H.GI.kaffee); P(o.x, o.y + 0.5, -1.7); } }
     else { const w = was === 'tasse' ? 'kaffee' : was; S.wesen.forEach(q => { if (q.wunsch === w && q.z !== 'getragen') { P(q.x, q.y + 1.1, -0.5, 1); } }); }
     return l;
 }
@@ -690,6 +707,7 @@ export function suche(S, x, y, radius) {
     kand('kurbel', 0, H.rx(13) + H.KURBEL.dx, H.ry(13) + H.KURBEL.dy, S.haupt ? -0.4 : 2.8, S.haupt ? 0 : 0.5);
     kand('nichtaus', 0, H.rx(13) + H.SCHALTER.dx, H.ry(13) + H.SCHALTER.dy, 0.6, 0.1);
     H.SPENDER.forEach((q, i) => kand('spender', i, H.rx(q.r) + q.dx, H.ry(q.r) + q.dy + 0.1, ziele(S, q.typ).length ? 3.4 : 0.6, 0.2, q.typ === 'schluessel' ? -2.15 : -1.65));
+    if (S.signal > 0) { const o = ort(H.GI.beamer); kand('klick', 0, o.x, o.y, 2.9, 0.6, -0.7); kand('klick', 0, H.rx(10), H.ry(10) + 1.95, 2.2, 0.9, -2.44); }
     if (S.antwort) { const o = ort(H.GI.alt); kand('antwort', 0, o.x, o.y, 2.8, 0.7); }
     if (!S.postOk) { const o = ort(H.GI.post); kand('still', 0, o.x, o.y, 1.4, 0.4); }
     if (S.uplink && !S.arme.some(a => a.z === 'greift' && a.art === 'uplink')) { kand('uplink', 0, H.rx(13) + H.UPLINK.dx, H.ry(13) + H.UPLINK.dy, 2.8, 0.45); }
@@ -710,7 +728,7 @@ export function druecke(S, x, y, radius, schild) {
     if (h) { h.gezogen = true; h.fest = false; h.wieder = 0; h.versatz = null; h.dreh = 0; h.weg = 0; h.bringt = 1; h.fx = h.lx = x; h.fy = h.ly = y; return h.i; }
     // an arm that holds on somewhere can be taken back: tap = let go, drag = pull it along
     let alt = null, ad = radius + 0.25; S.arme.forEach(a => { if (a.z === 'greift' && !a.gezogen) { const d = abst(a.x, a.y, x, y); if (d < ad) { ad = d; alt = a; } } });
-    let z = suche(S, x, y, radius); const vs = schild && (!z || z.art === 'wesen' || z.art === 'fund' || z.art === 'streicheln' || z.art === 'pfuetze') ? vomSchild(S, schild) : null; if (vs) { z = vs; }
+    let z = suche(S, x, y, radius); const vs = schild && (!z || !(['steckerP', 'steckerN', 'leck', 'stau', 'klick'].includes(z.art) || (z.art === 'ding' && nuetzlich(S, z.ref)))) ? vomSchild(S, schild) : null; if (vs) { z = vs; }
     if (!vs && alt && !(z && z.art === 'ding' && alt.art === 'ding' && (S.dinge.find(d => d.id === z.ref) || {}).typ === 'paket') && (!z || abst(z.x, z.y, x, y) > ad - 0.35 || (alt.art === z.art && ad < 0.55))) { alt.gezogen = true; alt.wieder = S.t; alt.fx = alt.x; alt.fy = alt.y; alt.lx = x; alt.ly = y; alt.versatz = [alt.x - x, alt.y - y]; alt.dreh = 0; return alt.i; }
     const t = z || { art: 'leer', ref: null, x, y };
     let b = null, bw = 1e9;
@@ -723,7 +741,9 @@ export function druecke(S, x, y, radius, schild) {
 function vomSchild(S, p) {
     const aus = (art, ref, o) => ({ art, ref, x: o.x, y: o.y, bringt: 1 }), g = S.geraete[p.ref];
     if (p.typ === 'stecker' && !g.p) { return aus('steckerP', p.ref, { x: g.px, y: g.py }); } if (p.typ === 'netz' && !g.n) { return aus('steckerN', p.ref, { x: g.nx, y: g.ny }); }
-    const was = p.typ === 'siegel' ? 'stempel' : p.typ === 'wunsch' ? ((S.wesen.find(w => w.typ === p.ref) || {}).wunsch || '').replace('kaffee', 'tasse') : ''; if (!was) { return null; }
+    if (p.typ === 'handy') { const q = S.dinge.find(z => z.id === p.ref); return q && q.wo === 'lose' ? Object.assign(aus('ding', q.id, q), { bringt: 0 }) : null; }
+    if (p.typ === 'signal') { return { art: 'klick', ref: 0, x: p.x, y: p.y, bringt: 0 }; }
+    const was = p.typ === 'tausch' ? g.kaputt : p.typ === 'bohnen' ? 'bohnen' : p.typ === 'siegel' ? 'stempel' : p.typ === 'wunsch' ? ((S.wesen.find(w => w.typ === p.ref) || {}).wunsch || '').replace('kaffee', 'tasse') : ''; if (!was) { return null; }
     const d = S.dinge.filter(q => q.typ === was && q.wo === 'lose' && (was !== 'tasse' || q.voll)).sort((a, b) => abst(a.x, a.y, p.x, p.y) - abst(b.x, b.y, p.x, p.y))[0], i = [].concat(H.SPENDER).findIndex(q => q.typ === was);
     if (d) { return aus('ding', d.id, d); } if (i >= 0) { const q = H.SPENDER[i]; return aus('spender', i, { x: H.rx(q.r) + q.dx, y: H.ry(q.r) + q.dy }); } return null;
 }
@@ -787,6 +807,7 @@ function greifAn(S, a) {                                     // the tip has arri
         }
         case 'nichtaus': a.halt = 0.7; nichtAusschalten(S); break;
         case 'antwort': { a.halt = 0.7; S.antwort = 0; const p = finde(S, 'antwort', 0); if (p) { p.tat = 1; } sag(S, 'beantwortet', { x: a.x, y: a.y }); break; }
+        case 'klick': { a.halt = 0.22; S.signal = Math.max(0, S.signal - 1); if (S.signal <= 0) { const p = finde(S, 'signal', 0); if (p) { p.tat = 1; } } sag(S, 'klick', { x: a.x, y: a.y, n: S.signal }); break; }
         case 'still': { a.halt = 0.8; S.postOk = true; S.tuerT = 0; const p = finde(S, 'still', 0); if (p) { p.tat = 1; } sag(S, 'postDa', { x: a.x, y: a.y }); break; }
         case 'fund': fund(S, H.FUNDE[a.ref].id, a.x, a.y); a.halt = 0.8; break;
         case 'uplink': case 'leck': case 'stelze': case 'siegel': case 'antenne': case 'kurbel': case 'aufzug': S.zahl.gehalten++; sag(S, 'haelt', { art: a.art, x: a.x, y: a.y }); break;
@@ -842,7 +863,7 @@ function arme(S, dt) {
     }
 }
 function folge(a, dt, v, traege) { const d = abst(a.x, a.y, a.fx, a.fy), s = Math.min(d, (v + d * 9) * dt * traege); if (d > 0.0001) { a.x += (a.fx - a.x) / d * s; a.y += (a.fy - a.y) / d * s; } }
-function nuetzlich(S, id) { const d = S.dinge.find(q => q.id === id); return !!d && d.wo === 'lose' && (!!d.an || d.wild > 0 || (d.typ !== 'modul' && ziele(S, d.typ).length > 0)); }
+function nuetzlich(S, id) { const d = S.dinge.find(q => q.id === id); return !!d && d.wo === 'lose' && (!!d.an || d.wild > 0 || d.typ === 'handy' || (d.typ !== 'modul' && ziele(S, d.typ).length > 0)); }
 function haltArm(S, a, dt) {
     if (a.nachzug > 0) { a.nachzug -= dt; }
     switch (a.art) {
@@ -863,7 +884,13 @@ function haltArm(S, a, dt) {
                 if (abst(a.fx, a.fy, d.x, d.y) > 0.6) { d.platz = -1; d.wo = 'arm'; d.weit = 0; sag(S, 'gezogen', { x: d.x, y: d.y }); } else { a.x = d.x + (a.fx - d.x) * 0.3; a.y = d.y + (a.fy - d.y) * 0.3; return; }
                 a.hx = d.x; a.hy = d.y;
             }
-            folge(a, dt, 36 / (1 + schwer * 0.2), 1.15 / (1 + schwer * 0.12)); d.x = a.x; d.y = a.y; d.vx = d.vy = 0;
+            if (d.typ === 'handy' && a.fest) { a.bx = a.bx === undefined || a.bi !== d.id ? a.x : a.bx; a.bi = d.id; a.fx = a.bx + Math.sin(S.t * 11) * 0.6; }      // tapped only: the arm shakes by itself, a little slower than you
+            const ox = a.x, oy = a.y; folge(a, dt, 36 / (1 + schwer * 0.2), 1.15 / (1 + schwer * 0.12)); d.x = a.x; d.y = a.y; d.vx = d.vy = 0;
+            if (d.typ === 'handy') {                         // shake it: every change of direction counts
+                const vx = (a.x - ox) / dt, vy = (a.y - oy) / dt, v = Math.hypot(vx, vy); if (v > 3) { if (d.rx !== undefined && (vx * d.rx + vy * d.ry) / v < -0.2) { d.schuett++; sag(S, 'schuettel', { x: a.x, y: a.y }); } d.rx = vx / v; d.ry = vy / v; }
+                if (d.schuett >= 6) { const p = finde(S, 'handy', d.id); if (p) { p.tat = 1; } S.zahl.geschuettelt = (S.zahl.geschuettelt || 0) + 1; sag(S, 'handyheil', { x: a.x, y: a.y, wer: d.besitzer }); weg(S, d); return; }
+            }
+            if (d.typ === 'bohnen') { const o = ort(H.GI.kaffee); d.kippt = S.leer > 0 && nah(a.x, a.y, o.x, o.y + 0.7, -1.7) < 1.3 ? 1 : 0; if (d.kippt) { S.leer -= dt * 0.95; if (S.leer <= 0) { aufgefuellt(S, d); return; } } }
             if (d.weit === 0 && abst(a.x, a.y, a.hx, a.hy) > 1.6) { d.weit = 1; }
             if (d.typ === 'loescher' && d.voll > 0) { const r = H.raumBei(a.x, a.y); a.sprueht = 0; if (r >= 0 && r < 14 && S.raeume[r].feuer > 0) { a.sprueht = 1; d.voll = Math.max(0, d.voll - 0.13 * dt); S.raeume[r].feuer -= 0.34 * dt; const p = finde(S, 'feuer', r); if (p) { p.tat = 1; } if (S.raeume[r].feuer <= 0) { S.raeume[r].feuer = 0; S.zahl.feuer++; sag(S, 'geloescht', { r }); } } }
             if (!a.fest && (benutze(S, d, a.x, a.y, false) || (a.gezogen && abst(a.x, a.y, a.lx, a.ly) < 1.2 && benutze(S, d, a.lx, a.ly, false)))) { return; }
@@ -883,7 +910,7 @@ function haltArm(S, a, dt) {
             if (a.nachzug !== undefined && a.nachzug <= 0 && !a.gezogen) { a.nachzug = undefined; a.vlos = null; loslassen(S, a, 0, 0); } break;
         }
         case 'schalter': { const g = S.geraete[a.ref]; g.aus += dt; a.x = a.zx; a.y = a.zy; if (a.auto && g.aus > 0.95) { loslassen(S, a, 0, 0); } else if (!a.gezogen && !a.auto) { loslassen(S, a, 0, 0); } else if (g.aus > 0.75 && !a.fertigTon) { a.fertigTon = 1; sag(S, 'bereit', { g: a.ref }); } if (g.aus < 0.7) { a.fertigTon = 0; } break; }
-        case 'hoerer': case 'sicherung': case 'nichtaus': case 'fund': case 'antwort': case 'still': a.halt -= dt; if (a.halt <= 0) { if (a.art === 'hoerer') { sag(S, 'hingelegt', { g: a.ref }); } fertig(S, a); } break;
+        case 'hoerer': case 'sicherung': case 'nichtaus': case 'fund': case 'antwort': case 'still': case 'klick': a.halt -= dt; if (a.halt <= 0) { if (a.art === 'hoerer') { sag(S, 'hingelegt', { g: a.ref }); } fertig(S, a); } break;
         case 'stau': {
             const l0 = abst(a.fx, a.fy, a.zx, a.zy), z = Math.min(l0, 0.9 + Math.max(0, l0 - 0.9) * 0.55); if (l0 > 0.01) { const x = a.zx + (a.fx - a.zx) / l0 * z, y = a.zy + (a.fy - a.zy) / l0 * z; a.x += (x - a.x) * Math.min(1, 14 * dt); a.y += (y - a.y) * Math.min(1, 14 * dt); }
             const l = abst(a.x, a.y, a.zx, a.zy); a.zug = l; if (S.geraete[a.ref].stau <= 0) { fertig(S, a); return; }

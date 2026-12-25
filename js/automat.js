@@ -3,7 +3,7 @@
 import * as H from './haus.js';
 import * as R from './regeln.js';
 
-const VORRANG = { feuer: 9, strom: 8.5, telefon: 8, paket: 5, wild: 7, hitze: 7, sicherung: 6.5, stelze: 6.8, berater: 6, antwort: 6.5, platte: 5.2, still: 5.5, geister: 5, dongle: 6.7, uplink: 7.2, umzug: 4, aufzug: 5, marder: 5.5, ueberlast: 6, leck: 5, haenger: 4.5, namen: 4.6, siegel: 4.2, stecker: 4, netz: 4, stau: 4.4, wunsch: 3, wasser: 2.5 };
+const VORRANG = { feuer: 9, strom: 8.5, telefon: 8, paket: 5, wild: 7, hitze: 7, sicherung: 6.5, stelze: 6.8, berater: 6, antwort: 6.5, platte: 5.2, still: 5.5, geister: 5, dongle: 6.7, uplink: 7.2, umzug: 4, aufzug: 5, marder: 5.5, ueberlast: 6, leck: 5, haenger: 4.5, namen: 4.6, siegel: 4.2, stecker: 4, netz: 4, stau: 4.4, wunsch: 3, wasser: 2.5, tausch: 5.4, handy: 4.2, signal: 4.8, bohnen: 4.3 };
 
 export function neuerAutomat(S, k) {
     k = Object.assign({ haende: 2, reaktion: 0.9, tempo: 16, patzer: 0.05, seed: 1 }, k);
@@ -52,6 +52,10 @@ export function neuerAutomat(S, k) {
             case 'geister': { const d = ding(S.geisterDing); yield k.reaktion; if (d && (yield* greif(h, d.x, d.y))) { yield 0.2; } los(h); break; }
             case 'dongle': { const d = S.dinge.find(q => q.typ === 'dongle'); if (d && (yield* greif(h, d.x, d.y))) { yield* zieh(h, h.x, h.y + 0.8); yield* zieh(h, H.rx(1) + H.DONGLE.dx, H.ry(1) + H.DONGLE.dy); yield 0.1; } los(h); break; }
             case 'uplink': { const x = H.rx(13) + H.UPLINK.dx, y = H.ry(13) + H.UPLINK.dy; if (!S.arme.some(a => a.art === 'uplink')) { yield* tipp(h, x, y); yield 0.3; } yield* band(h, x, y); break; }
+            case 'tausch': { const k = S.geraete[p.ref].kaputt; if (!k) { return; } const q = regal(k), o = ort(p.ref); if (yield* greif(h, q.x, q.y)) { yield* zieh(h, o.x, o.y); yield 0.1; } los(h); break; }
+            case 'handy': { const d = ding(p.ref); if (d && (yield* greif(h, d.x, d.y))) { const x = h.x, y = h.y; for (let i = 0; i < 9 && ding(p.ref); i++) { yield* zieh(h, x + (i % 2 ? 0.7 : -0.7), y + 0.4); } } los(h); break; }
+            case 'signal': { const o = ort(H.GI.beamer); yield* tipp(h, o.x, o.y); yield 0.35; break; }
+            case 'bohnen': { const q = regal('bohnen'), o = ort(H.GI.kaffee); if (yield* greif(h, q.x, q.y)) { yield* zieh(h, o.x, o.y + 0.8); let n = 0; while (S.leer > 0 && n++ < 60) { yield 0; } } los(h); break; }
             case 'strom': yield* tipp(h, H.rx(13) + H.KURBEL.dx, H.ry(13) + H.KURBEL.dy); yield 3; break;
             case 'wunsch': { const w = S.wesen.find(q => q.typ === p.ref); if (!w || !w.wunsch) { return; } if (w.wunsch !== 'kaffee') { const q = regal(w.wunsch); if (yield* greif(h, q.x, q.y)) { yield* zieh(h, w.x, w.y + 1.2); } los(h); break; } const t = S.dinge.find(d => d.typ === 'tasse' && d.voll && d.wo === 'lose'); if (!t) { yield 2; return; } if (yield* greif(h, t.x, t.y)) { yield* zieh(h, w.x, w.y + 1.2); } los(h); break; }
             case 'umzug': { const d = ding(p.ref); if (!d) { return; } const n = R.traeger(d); for (let i = d.halter.length; i < n - 1; i++) { yield* tipp(h, d.x + (i % 2 ? 0.5 : -0.5), d.y); yield 0.3; } if (yield* greif(h, d.x, d.y + 0.2)) { if (d.halter.length >= R.traeger(d)) { yield* zieh(h, 8, -2, 8); yield* zieh(h, -6.5, -3, 9); yield* zieh(h, -10, -3, 9); } } los(h); break; }
