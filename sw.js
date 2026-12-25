@@ -1,7 +1,7 @@
 /* ChaosIT - sw.js: offline. The app files are stored at installation; a new version replaces them.
    VERSION, STAND and the list are written by tools\Update-Dateilisten.ps1 - do not edit by hand. */
-var VERSION = '1.0.1';
-var STAND = '391c9031a2';
+var VERSION = '1.0.2';
+var STAND = '9167e7a03e';
 var KERN = 'chaosit-' + VERSION + '-' + STAND;
 var LISTE = [
     /* LISTE-ANFANG */

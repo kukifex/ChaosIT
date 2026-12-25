@@ -73,7 +73,7 @@ export const SCHALTER = { r: 13, dx: 2.62, dy: 0.75 };          // DO NOT SWITCH
 export const UPLINK = { r: 13, dx: 1.35, dy: 2.98 };            // the one cable everything hangs on
 export const DONGLE = { r: 1, dx: 1.95, dy: 0.95 };
 // Shelf of the IT office: endless supplies
-export const SPENDER = [{ typ: 'klebeband', r: 4, dx: -2.35, dy: 1.42 }, { typ: 'headset', r: 4, dx: -1.6, dy: 1.42 }, { typ: 'notebook', r: 4, dx: -0.8, dy: 1.42 }, { typ: 'schluessel', r: 4, dx: -1.75, dy: 2.45 }];
+export const SPENDER = [{ typ: 'klebeband', r: 4, dx: -2.45, dy: 1.42 }, { typ: 'headset', r: 4, dx: -1.55, dy: 1.42 }, { typ: 'notebook', r: 4, dx: -0.65, dy: 1.42 }, { typ: 'schluessel', r: 4, dx: -1.85, dy: 2.45 }];
 export const VORRAT = { r: 12, dx: 1.6, dy: 0.45 };             // spare modules arrive here
 export const HAKEN = [{ r: 1, dx: -2.7, dy: 1.2 }, { r: 9, dx: -2.65, dy: 1.2 }, { r: 12, dx: 2.8, dy: 0.62 }, { r: 7, dx: 2.75, dy: 1.2 }]; // extinguishers
 export const SIEGEL = [{ r: 12, dx: 2.25, dy: 2.95 }, { r: 13, dx: -1.85, dy: 2.98 }, { r: 8, dx: 0.35, dy: 2.6 }];   // certificates
