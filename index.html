@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="utf-8">
+    <title>ChaosIT</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="ChaosIT">
+    <meta name="theme-color" content="#071a2b">
+    <meta name="robots" content="noindex">
+    <meta name="description" content="Bittar baut Haustüren. Du bist die ganze IT.">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="apple-touch-icon" sizes="180x180" href="img/app-180.png">
+    <link rel="apple-touch-icon" sizes="167x167" href="img/app-167.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="img/app-152.png">
+    <link rel="apple-touch-icon" sizes="120x120" href="img/app-120.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="img/app-192.png">
+    <link rel="stylesheet" href="css/app.css">
+</head>
+<body class="laedt">
+    <canvas id="feld"></canvas>
+    <div id="ueber"></div>
+    <div id="hud" hidden>
+        <div id="schlaf" title="Geduld im Haus"><div class="kopf"><svg viewBox="0 0 64 64"><g class="leute"><circle cx="16" cy="22" r="8"/><path d="M4 50c0-20 24-20 24 0z"/><circle cx="48" cy="22" r="8"/><path d="M36 50c0-20 24-20 24 0z"/></g><circle class="haut" cx="32" cy="26" r="11"/><path class="hg" d="M14 60c0-28 36-28 36 0z"/><path class="auge l" d="M27 25h.1M37 25h.1"/><path class="mund" d="M27 31q5 4 10 0"/></svg></div><div class="bahn"><i></i><b></b></div><span class="zz"></span></div>
+        <div id="uhr"><span></span><i><b></b></i></div>
+        <div id="tueren"><svg viewBox="0 0 24 24" class="ik"><path d="M6 3h12v18H6zM9 6h6v6H9zM15 15v1M3 21h18"/></svg><span></span></div>
+        <div id="punkte"><span>0</span></div>
+        <button id="b-pause" class="rund" type="button" aria-label="Pause"></button>
+        <div id="zettel"></div>
+        <div id="gross" hidden></div>
+    </div>
+    <div id="blatt" hidden></div>
+    <div id="drehen"><div class="g"></div><p>Quer halten, dann passt das ganze Haus drauf.</p><button type="button">Trotzdem so</button></div>
+    <div id="lade"><div class="wort">Chaos<b>IT</b></div><div class="balken"><i></i></div></div>
+    <script src="js/kern.js"></script>
+    <script>if (NS.param('bericht')) { document.write('<img src="/_warte" style="display:none" alt="">'); }</script>
+    <script src="js/frisch.js"></script>
+    <script src="js/nutzung.js"></script>
+    <script src="js/nutzung-app.js"></script>
+    <script type="module" src="js/haupt.js"></script>
+</body>
+</html>
