@@ -1,0 +1,10 @@
+{
+    "titel": "ChaosIT",
+    "text": "Du bist die ganze IT",
+    "bild": "img/app-512.png",
+    "farbe": "#e8713a",
+    "status": "preview",
+    "ab": 18,
+    "reihenfolge": 14,
+    "version": "js/kern.js"
+}
